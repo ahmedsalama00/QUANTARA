@@ -1,0 +1,17 @@
+{
+  "name": "@quantara/engine",
+  "version": "2.1.0",
+  "description": "QUANTARA Optimization Engine - pure JavaScript LP/MILP solver, 30+ OR models, constraint discovery from CSV/XLSX, HTTP server. Zero dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./server": "./server.js" },
+  "bin": { "quantara-engine": "./server.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test "test/**/*.test.js"",
+    "bench": "node bench/bench.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

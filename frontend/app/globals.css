@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- tokens (RGB triplets so Tailwind can add alpha) ---------------------------------------------- */
+:root {
+  --canvas: 248 250 252;   /* slate-50, as in v1.x */
+  --canvas2: 241 245 249;  /* slate-100 */
+  --surface: 255 255 255;
+  --line: 226 232 240;     /* slate-200 */
+  --ink: 11 31 58;         /* navy #0B1F3A */
+  --ink2: 71 85 105;       /* slate-600 */
+  --ink3: 100 116 139;     /* slate-500 */
+  --strong: 11 31 58;      /* navy chrome */
+  --strong2: 20 54 93;     /* navy2 #14365D */
+  --accent: 0 119 182;     /* cyanDark #0077B6 */
+  --accent-2: 0 180 216;   /* cyan #00B4D8 */
+  --accent-deep: 0 95 146;
+  --accent-soft: 224 244 250;
+  --warn: 180 83 9;    --warn-soft: 255 247 237;
+  --bad: 220 38 38;    --bad-soft: 254 242 242;
+  --good: 22 163 74;   --good-soft: 240 253 244;
+  --shadow: 11 31 58;
+}
+.dark {
+  --canvas: 7 18 36;
+  --canvas2: 11 31 58;
+  --surface: 15 36 66;
+  --line: 32 58 94;
+  --ink: 230 238 248;
+  --ink2: 170 184 204;
+  --ink3: 127 147 173;
+  --strong: 230 238 248;
+  --strong2: 200 212 228;
+  --accent: 0 180 216;     /* cyan reads better on navy */
+  --accent-2: 72 202 228;
+  --accent-deep: 56 190 220;
+  --accent-soft: 10 60 90;
+  --warn: 251 191 36;  --warn-soft: 60 44 12;
+  --bad: 248 113 113;  --bad-soft: 70 24 24;
+  --good: 74 222 128;  --good-soft: 16 54 34;
+  --shadow: 0 0 0;
+}
+
+html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body { @apply bg-canvas font-sans text-[14px] leading-6 text-ink; transition: background-color .25s ease, color .25s ease; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { @apply bg-white text-ink; color-scheme: inherit; }
+input[type="checkbox"] { accent-color: rgb(var(--accent)); }
+::selection { background: rgb(var(--accent) / 0.25); }
+:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 1px; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---- tables: dense on desktop, horizontally scrollable on phones ---------------------------------- */
+.erp-table th { @apply border-b border-line bg-canvas2 px-3 py-1.5 text-start text-[12px] font-semibold uppercase tracking-wide text-ink2; }
+.erp-table td { @apply border-b border-line px-3 py-1.5 align-middle; }
+.erp-table tbody tr:hover td { @apply bg-canvas; }
+@media (max-width: 768px) { table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+/* ---- motion ---------------------------------------------------------------------------------------- */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.reveal.is-in { opacity: 1; transform: none; }
+.lift { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, border-color .25s ease; }
+.lift:hover { transform: translateY(-2px); @apply shadow-lift border-accent/60; }
+.underline-grow { position: relative; }
+.underline-grow::after { content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 1.5px; background: rgb(var(--accent)); transform: scaleX(0); transform-origin: start; transition: transform .25s ease; }
+.underline-grow:hover::after { transform: scaleX(1); }
+.page-enter { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
