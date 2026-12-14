@@ -7,7 +7,8 @@ WORKDIR /srv
 
 COPY optimization-core /srv/optimization-core
 COPY backend/requirements.txt /srv/backend/requirements.txt
-RUN pip install --upgrade pip && pip install -r /srv/backend/requirements.txt
+WORKDIR /srv/backend
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
 COPY backend /srv/backend
 WORKDIR /srv/backend
